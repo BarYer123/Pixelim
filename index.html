@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixelim — בונים אתרים שלקוחות זוכרים</title>
+<meta name="description" content="Pixelim — אתרים מקצועיים לעסקים ישראליים. דפי נחיתה, אתרי תדמית, חנויות מקוונות. מהיר, חכם, ומדויק." />
+<meta property="og:title" content="Pixelim — בונים אתרים שלקוחות זוכרים" />
+<meta property="og:description" content="אתרים מקצועיים לעסקים ישראליים — מהיר, חכם, ומדויק." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link id="favicon" rel="icon" type="image/png" href="" />
+<style>
+:root{
+  --bg:#0A1628;
+  --bg2:#0D1F35;
+  --blue:#1D6EE8;
+  --teal:#00D2C8;
+  --gold:#F5A623;
+  --text:#F8FAFB;
+  --muted:#8BA4C0;
+  --card:#122038;
+  --border:rgba(139,164,192,.14);
+  --radius:16px;
+  --shadow:0 10px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:'Assistant','DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body[lang="en"]{direction:ltr;font-family:'DM Sans','Assistant',sans-serif}
+body[lang="en"]>*{direction:ltr}
+h1,h2,h3,h4{font-family:'Space Grotesk','Assistant',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+body[lang="he"] h1,body[lang="he"] h2,body[lang="he"] h3,body[lang="he"] h4{font-family:'Assistant',sans-serif;font-weight:800}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:100px 0;position:relative}
+.section-title{font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:16px;background:linear-gradient(135deg,#fff,var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.section-sub{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 60px;font-size:1.05rem}
+
+/* NAV */
+nav.top{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,22,40,.7);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1280px;margin:0 auto;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;color:#fff}
+.logo-icon{
+  width:28px;height:28px;display:inline-grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:1px;
+}
+.logo-icon span{background:var(--teal);border-radius:1px}
+.logo-icon span:nth-child(1),.logo-icon span:nth-child(2),.logo-icon span:nth-child(5),.logo-icon span:nth-child(9),.logo-icon span:nth-child(13),.logo-icon span:nth-child(14),.logo-icon span:nth-child(10),.logo-icon span:nth-child(6),.logo-icon span:nth-child(11){background:var(--blue)}
+.logo-icon span.empty{background:transparent}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;right:0;height:2px;width:0;background:var(--teal);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.lang-toggle{
+  background:transparent;border:1px solid var(--border);
+  padding:8px 14px;border-radius:8px;color:var(--muted);font-weight:600;font-size:.85rem;transition:all .2s;
+}
+.lang-toggle:hover{border-color:var(--teal);color:var(--teal)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;
+  transition:all .25s;cursor:pointer;white-space:nowrap;
+}
+.btn-gold{background:var(--gold);color:#1a1208;box-shadow:0 4px 20px rgba(245,166,35,.3)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,166,35,.5)}
+.btn-teal{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn-teal:hover{background:var(--teal);color:var(--bg)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#2a7af0;transform:translateY(-2px)}
+.hamburger{display:none;flex-direction:column;gap:5px;width:28px;cursor:pointer}
+.hamburger span{height:2px;background:var(--text);transition:all .3s;border-radius:2px}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  padding-top:100px;padding-bottom:60px;
+  background:radial-gradient(ellipse at top right,rgba(29,110,232,.18),transparent 60%),
+             radial-gradient(ellipse at bottom left,rgba(0,210,200,.15),transparent 60%),
+             var(--bg);
+}
+.hero-mesh{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(139,164,192,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,164,192,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%);
+}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 12s ease-in-out infinite}
+.shape.s1{width:400px;height:400px;background:var(--blue);top:-100px;right:-100px}
+.shape.s2{width:300px;height:300px;background:var(--teal);bottom:-50px;left:10%;animation-delay:-4s}
+.shape.s3{width:200px;height:200px;background:var(--gold);top:30%;left:-50px;animation-delay:-8s;opacity:.2}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-30px) scale(1.05)}
+  66%{transform:translate(-20px,20px) scale(.95)}
+}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-content{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,210,200,.1);border:1px solid rgba(0,210,200,.3);
+  padding:6px 14px;border-radius:999px;color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:24px;
+}
+.hero-badge .pulse{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,210,200,.7)}50%{box-shadow:0 0 0 8px rgba(0,210,200,0)}}
+.hero h1{
+  font-size:clamp(2.4rem,5.5vw,4.5rem);font-weight:800;margin-bottom:24px;
+  background:linear-gradient(135deg,#fff 30%,#8BA4C0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  min-height:1.3em;
+}
+.cursor{display:inline-block;width:3px;height:1em;background:var(--teal);margin-inline-start:4px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin-bottom:36px;max-width:560px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:50px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:36px;border-top:1px solid var(--border)}
+.stat{text-align:start}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:var(--muted);font-size:.85rem;margin-top:4px}
+
+/* Code snippet floating */
+.code-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:20px;font-family:'Space Grotesk','Courier New',monospace;font-size:.85rem;
+  box-shadow:var(--shadow);direction:ltr;text-align:left;
+  position:relative;transform:rotate(-2deg);transition:transform .4s;
+}
+.code-card:hover{transform:rotate(0) scale(1.02)}
+.code-card::before{
+  content:'';position:absolute;inset:-1px;border-radius:14px;
+  background:linear-gradient(135deg,var(--blue),var(--teal));z-index:-1;opacity:.4;filter:blur(20px);
+}
+.code-header{display:flex;gap:6px;margin-bottom:14px}
+.code-dot{width:11px;height:11px;border-radius:50%}
+.code-dot.r{background:#ff5f56}.code-dot.y{background:#ffbd2e}.code-dot.g{background:#27c93f}
+.code-body{color:#a8b9d4;line-height:1.8}
+.k{color:#ff79c6}.t{color:var(--teal)}.s{color:#f1fa8c}.c{color:#6272a4}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:32px;position:relative;overflow:hidden;transition:all .35s;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;right:0;width:120px;height:120px;
+  background:radial-gradient(circle,rgba(0,210,200,.15),transparent 70%);
+  opacity:0;transition:opacity .35s;
+}
+.service-card:hover{transform:translateY(-6px);border-color:rgba(0,210,200,.4);box-shadow:0 20px 50px rgba(0,210,200,.1)}
+.service-card:hover::before{opacity:1}
+.service-icon{font-size:2.2rem;margin-bottom:16px;display:inline-block}
+.service-card h3{font-size:1.25rem;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:.98rem}
+
+/* PORTFOLIO */
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{
+  padding:8px 18px;border-radius:999px;background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-weight:500;font-size:.9rem;transition:all .25s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.proj-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:all .35s;position:relative;
+}
+.proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(29,110,232,.2)}
+.proj-thumb{
+  height:200px;position:relative;display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.6rem;color:#fff;
+  overflow:hidden;
+}
+.proj-thumb::after{
+  content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.15),transparent 60%);
+}
+.proj-thumb.g1{background:linear-gradient(135deg,#1D6EE8,#00D2C8)}
+.proj-thumb.g2{background:linear-gradient(135deg,#F5A623,#FF6B6B)}
+.proj-thumb.g3{background:linear-gradient(135deg,#7c3aed,#1D6EE8)}
+.proj-thumb.g4{background:linear-gradient(135deg,#00D2C8,#22c55e)}
+.proj-thumb.g5{background:linear-gradient(135deg,#FF6B6B,#7c3aed)}
+.proj-thumb.g6{background:linear-gradient(135deg,#0D1F35,#1D6EE8)}
+.proj-overlay{
+  position:absolute;inset:0;background:rgba(10,22,40,.85);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  opacity:0;transition:opacity .3s;color:var(--teal);font-weight:600;
+}
+.proj-card:hover .proj-overlay{opacity:1}
+.proj-info{padding:20px}
+.proj-badge{display:inline-block;background:rgba(29,110,232,.15);color:var(--blue);padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:600;margin-bottom:10px}
+.proj-info h3{font-size:1.1rem;margin-bottom:10px}
+.tech-stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tech{background:rgba(139,164,192,.1);color:var(--muted);padding:3px 9px;border-radius:5px;font-size:.72rem;font-weight:500}
+.cta-card{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,rgba(29,110,232,.15),rgba(0,210,200,.15));
+  border:1px solid var(--teal);border-radius:var(--radius);
+  padding:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+}
+.cta-card h3{font-size:1.5rem}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.process-grid::before{
+  content:'';position:absolute;top:40px;right:10%;left:10%;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--teal));opacity:.3;
+}
+.step{position:relative;text-align:center;background:var(--card);padding:32px 20px;border-radius:var(--radius);border:1px solid var(--border);transition:all .3s}
+.step:hover{border-color:var(--teal);transform:translateY(-4px)}
+.step-num{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;color:#fff;
+  margin:0 auto 16px;box-shadow:0 8px 24px rgba(29,110,232,.4);
+}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step .step-time{color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:10px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* VALUE */
+.value-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.value-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:32px;display:flex;gap:20px;align-items:flex-start;transition:all .35s;
+}
+.value-card:hover{border-color:var(--gold);box-shadow:0 16px 40px rgba(245,166,35,.1)}
+.value-icon{font-size:2.2rem;flex-shrink:0}
+.value-card h3{font-size:1.2rem;margin-bottom:8px}
+.value-card p{color:var(--muted)}
+
+/* TESTIMONIALS */
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:32px;transition:all .3s;
+}
+.testi-card:hover{transform:translateY(-4px);border-color:var(--teal)}
+.stars{color:var(--gold);margin-bottom:14px;letter-spacing:2px}
+.testi-quote{color:var(--text);font-size:1rem;margin-bottom:20px;line-height:1.7;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-family:'Space Grotesk',sans-serif;
+}
+.av1{background:linear-gradient(135deg,#1D6EE8,#00D2C8)}
+.av2{background:linear-gradient(135deg,#F5A623,#FF6B6B)}
+.av3{background:linear-gradient(135deg,#7c3aed,#00D2C8)}
+.testi-name{font-weight:700}
+.testi-role{color:var(--muted);font-size:.85rem}
+.google-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);padding:4px 10px;border-radius:6px;font-size:.75rem;margin-top:14px;color:var(--muted)}
+
+/* FAQ */
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq-item{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  margin-bottom:12px;overflow:hidden;transition:all .3s;
+}
+.faq-item.open{border-color:var(--teal)}
+.faq-q{
+  width:100%;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;
+  font-weight:600;font-size:1.05rem;text-align:start;
+}
+.faq-q .chev{color:var(--teal);font-size:1.4rem;transition:transform .3s}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s;padding:0 24px;color:var(--muted)}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;margin-bottom:8px;font-size:.92rem}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:1px solid var(--border);
+  padding:12px 14px;border-radius:10px;color:var(--text);font-family:inherit;font-size:.95rem;
+  transition:border-color .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal)}
+.field textarea{resize:vertical;min-height:100px}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.info-card h4{margin-bottom:8px}
+.info-card a{color:var(--teal);font-weight:600}
+.whatsapp-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:#25D366;color:#fff;padding:16px 24px;border-radius:12px;
+  font-weight:700;font-size:1.05rem;transition:all .25s;
+}
+.whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.4)}
+.response-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,210,200,.1);color:var(--teal);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+
+/* FOOTER */
+footer{padding:60px 0 30px;border-top:1px solid var(--border);background:var(--bg2)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-col h4{margin-bottom:16px;font-size:1rem;color:#fff}
+.footer-col a{color:var(--muted);display:block;padding:4px 0;font-size:.93rem;transition:color .2s}
+.footer-col a:hover{color:var(--teal)}
+.footer-tag{color:var(--muted);margin-top:14px;font-size:.95rem;max-width:280px}
+.socials{display:flex;gap:10px;margin-top:16px}
+.social{
+  width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;transition:all .25s;
+}
+.social:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
+.copy{text-align:center;color:var(--muted);font-size:.85rem;padding-top:24px;border-top:1px solid var(--border)}
+
+/* Floating WhatsApp */
+.float-wa{
+  position:fixed;bottom:24px;left:24px;z-index:90;
+  width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  box-shadow:0 8px 30px rgba(37,211,102,.5);transition:transform .25s;
+  animation:waPulse 2.5s infinite;
+}
+.float-wa:hover{transform:scale(1.1)}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 30px rgba(37,211,102,.5),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 8px 30px rgba(37,211,102,.5),0 0 0 14px rgba(37,211,102,0)}}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.delay-1{transition-delay:.1s}
+.reveal.delay-2{transition-delay:.2s}
+.reveal.delay-3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .code-card{max-width:480px;margin:0 auto}
+  .services-grid,.portfolio-grid,.testimonial-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid::before{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  section{padding:70px 0}
+  .nav-links{
+    position:fixed;top:70px;right:0;left:0;background:var(--bg2);
+    flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--border);
+    transform:translateY(-150%);transition:transform .3s;
+  }
+  .nav-links.open{transform:translateY(0)}
+  .hamburger{display:flex}
+  .lang-toggle{padding:6px 10px;font-size:.8rem}
+  .nav-cta .btn{display:none}
+  .services-grid,.portfolio-grid,.testimonial-grid,.value-grid,.process-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);gap:20px}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .hero h1{font-size:2.2rem}
+  .cta-card{flex-direction:column;text-align:center;padding:28px}
+  .float-wa{width:54px;height:54px;font-size:1.5rem;bottom:18px;left:18px}
+}
+@media(max-width:375px){
+  .container{padding:0 16px}
+  .nav-inner{padding:14px 16px}
+  .stat-num{font-size:1.6rem}
+}
+</style>
+</head>
+<body lang="he">
+
+<nav class="top">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon" aria-hidden="true">
+        <span></span><span></span><span class="empty"></span><span class="empty"></span>
+        <span></span><span></span><span></span><span class="empty"></span>
+        <span class="empty"></span><span></span><span></span><span></span>
+        <span class="empty"></span><span></span><span></span><span class="empty"></span>
+      </span>
+      <span>Pixelim</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services" data-i18n="nav.services">שירותים</a>
+      <a href="#portfolio" data-i18n="nav.portfolio">פורטפוליו</a>
+      <a href="#process" data-i18n="nav.process">תהליך</a>
+      <a href="#contact" data-i18n="nav.contact">צור קשר</a>
+    </div>
+    <div class="nav-cta">
+      <button class="lang-toggle" id="langToggle">EN</button>
+      <a href="#contact" class="btn btn-gold" data-i18n="nav.cta">קבל הצעת מחיר</a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-mesh"></div>
+  <div class="shape s1"></div>
+  <div class="shape s2"></div>
+  <div class="shape s3"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="pulse"></span><span data-i18n="hero.badge">זמינים לפרויקטים חדשים</span></div>
+        <h1><span id="typed"></span><span class="cursor"></span></h1>
+        <p class="lead" data-i18n="hero.lead">אתרים מקצועיים לעסקים ישראליים — מהיר, חכם, ומדויק.</p>
+        <div class="hero-ctas">
+          <a href="#portfolio" class="btn btn-teal" data-i18n="hero.cta1">ראה את העבודות שלי</a>
+          <a href="#contact" class="btn btn-gold" data-i18n="hero.cta2">בואו נדבר</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="stat-num" data-count="47">0</div><div class="stat-label" data-i18n="stats.sites">אתרים</div></div>
+          <div class="stat"><div class="stat-num" data-count="98" data-suffix="%">0%</div><div class="stat-label" data-i18n="stats.happy">לקוחות מרוצים</div></div>
+          <div class="stat"><div class="stat-num" data-count="14">0</div><div class="stat-label" data-i18n="stats.fields">תחומים</div></div>
+          <div class="stat"><div class="stat-num" data-count="3">0</div><div class="stat-label" data-i18n="stats.days">ימי עבודה ממוצע</div></div>
+        </div>
+      </div>
+      <div class="code-card reveal">
+        <div class="code-header">
+          <span class="code-dot r"></span><span class="code-dot y"></span><span class="code-dot g"></span>
+        </div>
+        <div class="code-body">
+<span class="c">// pixelim.co</span><br>
+<span class="k">const</span> <span class="t">site</span> = {<br>
+&nbsp;&nbsp;design: <span class="s">'premium'</span>,<br>
+&nbsp;&nbsp;speed: <span class="s">'lightning'</span>,<br>
+&nbsp;&nbsp;mobile: <span class="k">true</span>,<br>
+&nbsp;&nbsp;conversion: <span class="s">'high'</span>,<br>
+&nbsp;&nbsp;support: <span class="s">'24/7'</span><br>
+};<br>
+<span class="t">site</span>.<span class="k">launch</span>();
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="services.title">מה אנחנו בונים</h2>
+    <p class="section-sub reveal" data-i18n="services.sub">פתרונות דיגיטליים לכל סוג עסק — מדף נחיתה ועד חנות מקוונת מלאה</p>
+    <div class="services-grid">
+      <div class="service-card reveal"><div class="service-icon">🏪</div><h3 data-i18n="srv.1.t">דפי נחיתה</h3><p data-i18n="srv.1.d">דפים שממירים מבקרים ללקוחות</p></div>
+      <div class="service-card reveal delay-1"><div class="service-icon">🏢</div><h3 data-i18n="srv.2.t">אתרי תדמית</h3><p data-i18n="srv.2.d">נוכחות דיגיטלית שמרשימה</p></div>
+      <div class="service-card reveal delay-2"><div class="service-icon">🛒</div><h3 data-i18n="srv.3.t">חנויות מקוונות</h3><p data-i18n="srv.3.d">מכירות 24/7 ללא הפסקה</p></div>
+      <div class="service-card reveal"><div class="service-icon">⚡</div><h3 data-i18n="srv.4.t">אתרים מהירים</h3><p data-i18n="srv.4.d">ביצועים מושלמים בכל מכשיר</p></div>
+      <div class="service-card reveal delay-1"><div class="service-icon">📱</div><h3 data-i18n="srv.5.t">מובייל ראשון</h3><p data-i18n="srv.5.d">עיצוב שעובד על כל מסך</p></div>
+      <div class="service-card reveal delay-2"><div class="service-icon">🔍</div><h3 data-i18n="srv.6.t">SEO ונוכחות</h3><p data-i18n="srv.6.d">לקוחות מוצאים אתכם בגוגל</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="port.title">עבודות שאנחנו גאים בהן</h2>
+    <p class="section-sub reveal" data-i18n="port.sub">מבחר פרויקטים אחרונים מתחומים שונים</p>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all" data-i18n="filter.all">הכל</button>
+      <button class="filter-btn" data-filter="business" data-i18n="filter.business">עסקים</button>
+      <button class="filter-btn" data-filter="restaurant" data-i18n="filter.restaurant">מסעדות</button>
+      <button class="filter-btn" data-filter="fitness" data-i18n="filter.fitness">כושר</button>
+      <button class="filter-btn" data-filter="tech" data-i18n="filter.tech">טכנולוגיה</button>
+    </div>
+    <!-- הוסף כאן צילומי מסך של פרויקטים אמיתיים -->
+    <div class="portfolio-grid">
+      <div class="proj-card reveal" data-cat="business">
+        <div class="proj-thumb g1">Aurora Studio<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.business">עסקים</span><h3 data-i18n="proj.1">סטודיו אורורה</h3><div class="tech-stack"><span class="tech">HTML</span><span class="tech">CSS</span><span class="tech">GSAP</span></div></div>
+      </div>
+      <div class="proj-card reveal delay-1" data-cat="restaurant">
+        <div class="proj-thumb g2">Tavlin Kitchen<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.restaurant">מסעדות</span><h3 data-i18n="proj.2">מסעדת תבלין</h3><div class="tech-stack"><span class="tech">Next.js</span><span class="tech">Tailwind</span></div></div>
+      </div>
+      <div class="proj-card reveal delay-2" data-cat="fitness">
+        <div class="proj-thumb g3">PowerLab Gym<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.fitness">כושר</span><h3 data-i18n="proj.3">פאוורלאב כושר</h3><div class="tech-stack"><span class="tech">React</span><span class="tech">Framer</span></div></div>
+      </div>
+      <div class="proj-card reveal" data-cat="tech">
+        <div class="proj-thumb g4">CloudSync SaaS<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.tech">טכנולוגיה</span><h3 data-i18n="proj.4">קלאודסינק</h3><div class="tech-stack"><span class="tech">Next.js</span><span class="tech">Supabase</span></div></div>
+      </div>
+      <div class="proj-card reveal delay-1" data-cat="business">
+        <div class="proj-thumb g5">Danon Law<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.business">עסקים</span><h3 data-i18n="proj.5">משרד עו״ד דנון</h3><div class="tech-stack"><span class="tech">HTML</span><span class="tech">Alpine</span></div></div>
+      </div>
+      <div class="proj-card reveal delay-2" data-cat="restaurant">
+        <div class="proj-thumb g6">Mezze Bar<div class="proj-overlay">צפה בפרויקט ↗</div></div>
+        <div class="proj-info"><span class="proj-badge" data-i18n="filter.restaurant">מסעדות</span><h3 data-i18n="proj.6">מזה בר</h3><div class="tech-stack"><span class="tech">Astro</span><span class="tech">CSS</span></div></div>
+      </div>
+      <div class="cta-card reveal">
+        <div><h3 data-i18n="port.cta.t">יש לך אתר ישן? בוא נחדש אותו</h3><p style="color:var(--muted);margin-top:8px" data-i18n="port.cta.d">שדרוג מלא, מותאם 2026, עם המרות גבוהות יותר</p></div>
+        <a href="#contact" class="btn btn-gold" data-i18n="port.cta.btn">דברו איתי</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="proc.title">איך זה עובד</h2>
+    <p class="section-sub reveal" data-i18n="proc.sub">ארבעה צעדים פשוטים מהשיחה ועד ההשקה</p>
+    <div class="process-grid">
+      <div class="step reveal"><div class="step-num">1</div><h3 data-i18n="step.1.t">שיחת גילוי</h3><div class="step-time" data-i18n="step.1.time">15 דקות</div><p data-i18n="step.1.d">מבינים את הצרכים שלך</p></div>
+      <div class="step reveal delay-1"><div class="step-num">2</div><h3 data-i18n="step.2.t">הצעת מחיר</h3><div class="step-time" data-i18n="step.2.time">24 שעות</div><p data-i18n="step.2.d">הצעה שקופה ומפורטת</p></div>
+      <div class="step reveal delay-2"><div class="step-num">3</div><h3 data-i18n="step.3.t">עיצוב ופיתוח</h3><div class="step-time" data-i18n="step.3.time">3–7 ימים</div><p data-i18n="step.3.d">בנייה מקצועית ומהירה</p></div>
+      <div class="step reveal delay-3"><div class="step-num">4</div><h3 data-i18n="step.4.t">השקה + תמיכה</h3><div class="step-time" data-i18n="step.4.time">לאורך זמן</div><p data-i18n="step.4.d">אתר חי, אתה מרוצה</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE -->
+<section id="value" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="val.title">למה Pixelim?</h2>
+    <p class="section-sub reveal" data-i18n="val.sub">ארבעה דברים שמבדילים אותנו מאחרים</p>
+    <div class="value-grid">
+      <div class="value-card reveal"><div class="value-icon">⚡</div><div><h3 data-i18n="val.1.t">מהירות מדהימה</h3><p data-i18n="val.1.d">אתרים שנטענים תוך שניות</p></div></div>
+      <div class="value-card reveal delay-1"><div class="value-icon">🎯</div><div><h3 data-i18n="val.2.t">ממוקד המרות</h3><p data-i18n="val.2.d">עיצוב שמביא לקוחות, לא רק מרשים</p></div></div>
+      <div class="value-card reveal delay-2"><div class="value-icon">📞</div><div><h3 data-i18n="val.3.t">זמינות אישית</h3><p data-i18n="val.3.d">אתה מדבר ישירות עם הבונה</p></div></div>
+      <div class="value-card reveal delay-3"><div class="value-icon">🔧</div><div><h3 data-i18n="val.4.t">תמיכה אחרי השקה</h3><p data-i18n="val.4.d">לא נעלם אחרי שהאתר עלה</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="test.title">מה אומרים הלקוחות</h2>
+    <p class="section-sub reveal" data-i18n="test.sub">ביקורות אמיתיות מלקוחות מרוצים</p>
+    <!-- הוסף ביקורות אמיתיות כאן -->
+    <div class="testimonial-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-i18n="test.1.q">"בנו לי אתר תוך שבוע, נראה פצצה והלקוחות מתקשרים. שירות אישי ומהיר ברמה אחרת."</p>
+        <div class="testi-author"><div class="avatar av1">ר.כ</div><div><div class="testi-name" data-i18n="test.1.n">רון כהן</div><div class="testi-role" data-i18n="test.1.r">בעל סטודיו עיצוב</div></div></div>
+        <div class="google-badge">⭐ Google Reviews</div>
+      </div>
+      <div class="testi-card reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-i18n="test.2.q">"האתר שלי קופץ ראשון בגוגל ומביא לידים כל יום. החזר השקעה תוך חודש."</p>
+        <div class="testi-author"><div class="avatar av2">מ.ל</div><div><div class="testi-name" data-i18n="test.2.n">מיכל לוי</div><div class="testi-role" data-i18n="test.2.r">בעלת מספרה</div></div></div>
+        <div class="google-badge">⭐ Google Reviews</div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-i18n="test.3.q">"מקצוען אמיתי. הקשיב, הבין, ובנה בדיוק מה שביקשתי — ואפילו יותר טוב."</p>
+        <div class="testi-author"><div class="avatar av3">א.ב</div><div><div class="testi-name" data-i18n="test.3.n">אבי בן-דוד</div><div class="testi-role" data-i18n="test.3.r">מאמן כושר</div></div></div>
+        <div class="google-badge">⭐ Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="faq.title">שאלות נפוצות</h2>
+    <p class="section-sub reveal" data-i18n="faq.sub">תשובות לשאלות שאנחנו מקבלים הכי הרבה</p>
+    <div class="faq-wrap">
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.1.q">כמה זמן לוקח לבנות אתר?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.1.a">בין 3 ל-7 ימי עבודה לרוב הפרויקטים. דף נחיתה בודד יכול לעלות תוך 3 ימים. פרויקטים מורכבים יותר — נסכים על לוח זמנים מראש.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.2.q">מה כלול בשירות?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.2.a">עיצוב, פיתוח, אופטימיזציה למובייל, SEO בסיסי, חיבור לדומיין, אחסון, וחודש תמיכה חינם אחרי ההשקה.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.3.q">האם האתר יהיה מותאם למובייל?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.3.a">בהחלט. כל אתר נבנה Mobile-First — קודם מעצבים למובייל ואז לדסקטופ. רוב הגולשים בישראל באים מהטלפון.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.4.q">מה עם SEO?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.4.a">כל אתר מגיע עם SEO טכני מלא: מהירות, structured data, מטא-תגיות, sitemap. שירותי SEO מתקדם זמינים בנפרד.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.5.q">מה קורה אחרי שהאתר עולה?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.5.a">מקבלים חודש תמיכה חינם לתיקונים ושינויים קטנים. אחר כך — חבילות תחזוקה חודשיות זמינות, או תשלום לפי בקשה.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q"><span data-i18n="faq.6.q">איך מתחילים?</span><span class="chev">+</span></button><div class="faq-a"><p data-i18n="faq.6.a">שולחים הודעה בוואטסאפ או דרך הטופס בדף. קובעים שיחת היכרות של 15 דקות, ויוצאים לדרך.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title reveal" data-i18n="contact.title">בואו נדבר</h2>
+    <p class="section-sub reveal" data-i18n="contact.sub">השאר פרטים ונחזור אליך תוך 24 שעות</p>
+    <div class="contact-grid">
+      <form class="contact-form reveal" onsubmit="return submitForm(event)">
+        <div class="field"><label data-i18n="form.name">שם מלא</label><input type="text" required name="name" /></div>
+        <div class="field"><label data-i18n="form.phone">טלפון</label><input type="tel" required name="phone" /></div>
+        <div class="field"><label data-i18n="form.biz">סוג עסק</label><input type="text" name="biz" /></div>
+        <div class="field"><label data-i18n="form.budget">תקציב</label>
+          <select name="budget">
+            <option data-i18n="form.budget.1">עד ₪3K</option>
+            <option data-i18n="form.budget.2">₪3K–6K</option>
+            <option data-i18n="form.budget.3">₪6K+</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="form.msg">הודעה</label><textarea name="msg"></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%" data-i18n="form.send">שלח הודעה</button>
+      </form>
+      <div class="contact-info reveal delay-1">
+        <div class="info-card">
+          <a href="https://wa.me/972500000000" class="whatsapp-btn">💬 <span data-i18n="info.wa">שלח וואטסאפ</span></a>
+        </div>
+        <div class="info-card">
+          <h4 data-i18n="info.email.t">מייל</h4>
+          <a href="mailto:hello@pixelim.co">hello@pixelim.co</a>
+        </div>
+        <div class="info-card">
+          <h4 data-i18n="info.hours.t">שעות פעילות</h4>
+          <p style="color:var(--muted)" data-i18n="info.hours.d">א׳–ה׳, 09:00–19:00</p>
+          <div class="response-badge" style="margin-top:10px">⏱️ <span data-i18n="info.response">חוזר תוך 24 שעות</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo">
+          <span class="logo-icon" aria-hidden="true">
+            <span></span><span></span><span class="empty"></span><span class="empty"></span>
+            <span></span><span></span><span></span><span class="empty"></span>
+            <span class="empty"></span><span></span><span></span><span></span>
+            <span class="empty"></span><span></span><span></span><span class="empty"></span>
+          </span>
+          <span>Pixelim</span>
+        </div>
+        <p class="footer-tag" data-i18n="footer.tag">בונים אתרים שעובדים</p>
+        <div class="socials">
+          <a class="social" href="https://wa.me/972500000000" aria-label="WhatsApp">💬</a>
+          <a class="social" href="#" aria-label="LinkedIn">in</a>
+          <a class="social" href="#" aria-label="Instagram">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.nav">ניווט</h4>
+        <a href="#services" data-i18n="nav.services">שירותים</a>
+        <a href="#portfolio" data-i18n="nav.portfolio">פורטפוליו</a>
+        <a href="#process" data-i18n="nav.process">תהליך</a>
+        <a href="#faq" data-i18n="footer.faq">שאלות נפוצות</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.services">שירותים</h4>
+        <a href="#services" data-i18n="srv.1.t">דפי נחיתה</a>
+        <a href="#services" data-i18n="srv.2.t">אתרי תדמית</a>
+        <a href="#services" data-i18n="srv.3.t">חנויות מקוונות</a>
+        <a href="#services" data-i18n="srv.6.t">SEO ונוכחות</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.contact">צור קשר</h4>
+        <a href="https://wa.me/972500000000">WhatsApp</a>
+        <a href="mailto:hello@pixelim.co">hello@pixelim.co</a>
+      </div>
+    </div>
+    <div class="copy" data-i18n="footer.copy">© 2025 Pixelim — כל הזכויות שמורות</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/972500000000" class="float-wa" aria-label="WhatsApp">💬</a>
+
+<script>
+/* i18n */
+const I18N={
+  he:{
+    "nav.services":"שירותים","nav.portfolio":"פורטפוליו","nav.process":"תהליך","nav.contact":"צור קשר","nav.cta":"קבל הצעת מחיר",
+    "hero.badge":"זמינים לפרויקטים חדשים","hero.headline":"אנחנו בונים אתרים שלקוחות זוכרים",
+    "hero.lead":"אתרים מקצועיים לעסקים ישראליים — מהיר, חכם, ומדויק.",
+    "hero.cta1":"ראה את העבודות שלי","hero.cta2":"בואו נדבר",
+    "stats.sites":"אתרים","stats.happy":"לקוחות מרוצים","stats.fields":"תחומים","stats.days":"ימי עבודה ממוצע",
+    "services.title":"מה אנחנו בונים","services.sub":"פתרונות דיגיטליים לכל סוג עסק — מדף נחיתה ועד חנות מקוונת מלאה",
+    "srv.1.t":"דפי נחיתה","srv.1.d":"דפים שממירים מבקרים ללקוחות",
+    "srv.2.t":"אתרי תדמית","srv.2.d":"נוכחות דיגיטלית שמרשימה",
+    "srv.3.t":"חנויות מקוונות","srv.3.d":"מכירות 24/7 ללא הפסקה",
+    "srv.4.t":"אתרים מהירים","srv.4.d":"ביצועים מושלמים בכל מכשיר",
+    "srv.5.t":"מובייל ראשון","srv.5.d":"עיצוב שעובד על כל מסך",
+    "srv.6.t":"SEO ונוכחות","srv.6.d":"לקוחות מוצאים אתכם בגוגל",
+    "port.title":"עבודות שאנחנו גאים בהן","port.sub":"מבחר פרויקטים אחרונים מתחומים שונים",
+    "filter.all":"הכל","filter.business":"עסקים","filter.restaurant":"מסעדות","filter.fitness":"כושר","filter.tech":"טכנולוגיה",
+    "proj.1":"סטודיו אורורה","proj.2":"מסעדת תבלין","proj.3":"פאוורלאב כושר","proj.4":"קלאודסינק","proj.5":"משרד עו״ד דנון","proj.6":"מזה בר",
+    "port.cta.t":"יש לך אתר ישן? בוא נחדש אותו","port.cta.d":"שדרוג מלא, מותאם 2026, עם המרות גבוהות יותר","port.cta.btn":"דברו איתי",
+    "proc.title":"איך זה עובד","proc.sub":"ארבעה צעדים פשוטים מהשיחה ועד ההשקה",
+    "step.1.t":"שיחת גילוי","step.1.time":"15 דקות","step.1.d":"מבינים את הצרכים שלך",
+    "step.2.t":"הצעת מחיר","step.2.time":"24 שעות","step.2.d":"הצעה שקופה ומפורטת",
+    "step.3.t":"עיצוב ופיתוח","step.3.time":"3–7 ימים","step.3.d":"בנייה מקצועית ומהירה",
+    "step.4.t":"השקה + תמיכה","step.4.time":"לאורך זמן","step.4.d":"אתר חי, אתה מרוצה",
+    "val.title":"למה Pixelim?","val.sub":"ארבעה דברים שמבדילים אותנו מאחרים",
+    "val.1.t":"מהירות מדהימה","val.1.d":"אתרים שנטענים תוך שניות",
+    "val.2.t":"ממוקד המרות","val.2.d":"עיצוב שמביא לקוחות, לא רק מרשים",
+    "val.3.t":"זמינות אישית","val.3.d":"אתה מדבר ישירות עם הבונה",
+    "val.4.t":"תמיכה אחרי השקה","val.4.d":"לא נעלם אחרי שהאתר עלה",
+    "test.title":"מה אומרים הלקוחות","test.sub":"ביקורות אמיתיות מלקוחות מרוצים",
+    "test.1.q":"\"בנו לי אתר תוך שבוע, נראה פצצה והלקוחות מתקשרים. שירות אישי ומהיר ברמה אחרת.\"","test.1.n":"רון כהן","test.1.r":"בעל סטודיו עיצוב",
+    "test.2.q":"\"האתר שלי קופץ ראשון בגוגל ומביא לידים כל יום. החזר השקעה תוך חודש.\"","test.2.n":"מיכל לוי","test.2.r":"בעלת מספרה",
+    "test.3.q":"\"מקצוען אמיתי. הקשיב, הבין, ובנה בדיוק מה שביקשתי — ואפילו יותר טוב.\"","test.3.n":"אבי בן-דוד","test.3.r":"מאמן כושר",
+    "faq.title":"שאלות נפוצות","faq.sub":"תשובות לשאלות שאנחנו מקבלים הכי הרבה",
+    "faq.1.q":"כמה זמן לוקח לבנות אתר?","faq.1.a":"בין 3 ל-7 ימי עבודה לרוב הפרויקטים. דף נחיתה בודד יכול לעלות תוך 3 ימים. פרויקטים מורכבים יותר — נסכים על לוח זמנים מראש.",
+    "faq.2.q":"מה כלול בשירות?","faq.2.a":"עיצוב, פיתוח, אופטימיזציה למובייל, SEO בסיסי, חיבור לדומיין, אחסון, וחודש תמיכה חינם אחרי ההשקה.",
+    "faq.3.q":"האם האתר יהיה מותאם למובייל?","faq.3.a":"בהחלט. כל אתר נבנה Mobile-First — קודם מעצבים למובייל ואז לדסקטופ. רוב הגולשים בישראל באים מהטלפון.",
+    "faq.4.q":"מה עם SEO?","faq.4.a":"כל אתר מגיע עם SEO טכני מלא: מהירות, structured data, מטא-תגיות, sitemap. שירותי SEO מתקדם זמינים בנפרד.",
+    "faq.5.q":"מה קורה אחרי שהאתר עולה?","faq.5.a":"מקבלים חודש תמיכה חינם לתיקונים ושינויים קטנים. אחר כך — חבילות תחזוקה חודשיות זמינות, או תשלום לפי בקשה.",
+    "faq.6.q":"איך מתחילים?","faq.6.a":"שולחים הודעה בוואטסאפ או דרך הטופס בדף. קובעים שיחת היכרות של 15 דקות, ויוצאים לדרך.",
+    "contact.title":"בואו נדבר","contact.sub":"השאר פרטים ונחזור אליך תוך 24 שעות",
+    "form.name":"שם מלא","form.phone":"טלפון","form.biz":"סוג עסק","form.budget":"תקציב","form.budget.1":"עד ₪3K","form.budget.2":"₪3K–6K","form.budget.3":"₪6K+","form.msg":"הודעה","form.send":"שלח הודעה",
+    "info.wa":"שלח וואטסאפ","info.email.t":"מייל","info.hours.t":"שעות פעילות","info.hours.d":"א׳–ה׳, 09:00–19:00","info.response":"חוזר תוך 24 שעות",
+    "footer.tag":"בונים אתרים שעובדים","footer.nav":"ניווט","footer.services":"שירותים","footer.contact":"צור קשר","footer.faq":"שאלות נפוצות","footer.copy":"© 2025 Pixelim — כל הזכויות שמורות"
+  },
+  en:{
+    "nav.services":"Services","nav.portfolio":"Portfolio","nav.process":"Process","nav.contact":"Contact","nav.cta":"Get a quote",
+    "hero.badge":"Available for new projects","hero.headline":"We build websites that customers remember",
+    "hero.lead":"Professional websites for Israeli businesses — fast, smart, precise.",
+    "hero.cta1":"See my work","hero.cta2":"Let's talk",
+    "stats.sites":"Sites built","stats.happy":"Happy clients","stats.fields":"Industries","stats.days":"Avg. delivery days",
+    "services.title":"What we build","services.sub":"Digital solutions for every business — from landing pages to full online stores",
+    "srv.1.t":"Landing Pages","srv.1.d":"Pages that convert visitors to customers",
+    "srv.2.t":"Business Sites","srv.2.d":"A digital presence that impresses",
+    "srv.3.t":"Online Stores","srv.3.d":"24/7 sales without stop",
+    "srv.4.t":"Fast Sites","srv.4.d":"Flawless performance on every device",
+    "srv.5.t":"Mobile First","srv.5.d":"Design that works on every screen",
+    "srv.6.t":"SEO & Presence","srv.6.d":"Customers find you on Google",
+    "port.title":"Work we're proud of","port.sub":"A selection of recent projects across industries",
+    "filter.all":"All","filter.business":"Business","filter.restaurant":"Restaurants","filter.fitness":"Fitness","filter.tech":"Tech",
+    "proj.1":"Aurora Studio","proj.2":"Tavlin Kitchen","proj.3":"PowerLab Gym","proj.4":"CloudSync","proj.5":"Danon Law","proj.6":"Mezze Bar",
+    "port.cta.t":"Got an old site? Let's refresh it","port.cta.d":"Full upgrade, 2026-ready, higher conversions","port.cta.btn":"Talk to me",
+    "proc.title":"How it works","proc.sub":"Four simple steps from call to launch",
+    "step.1.t":"Discovery call","step.1.time":"15 min","step.1.d":"We understand your needs",
+    "step.2.t":"Quote","step.2.time":"24 hours","step.2.d":"Transparent, detailed proposal",
+    "step.3.t":"Design & build","step.3.time":"3–7 days","step.3.d":"Pro and fast",
+    "step.4.t":"Launch + support","step.4.time":"Ongoing","step.4.d":"Live site, happy you",
+    "val.title":"Why Pixelim?","val.sub":"Four things that set us apart",
+    "val.1.t":"Insane speed","val.1.d":"Sites that load in seconds",
+    "val.2.t":"Conversion focused","val.2.d":"Design that brings customers, not just looks",
+    "val.3.t":"Personal access","val.3.d":"You talk directly to the builder",
+    "val.4.t":"Post-launch support","val.4.d":"We don't disappear after launch",
+    "test.title":"What clients say","test.sub":"Real reviews from happy clients",
+    "test.1.q":"\"Site built in a week, looks amazing, phone keeps ringing. Personal, fast service on another level.\"","test.1.n":"Ron Cohen","test.1.r":"Design studio owner",
+    "test.2.q":"\"My site ranks first on Google and brings leads daily. ROI within a month.\"","test.2.n":"Michal Levi","test.2.r":"Salon owner",
+    "test.3.q":"\"A true pro. Listened, understood, and built exactly what I asked for — and better.\"","test.3.n":"Avi Ben-David","test.3.r":"Fitness coach",
+    "faq.title":"FAQ","faq.sub":"Answers to questions we get most",
+    "faq.1.q":"How long does a site take?","faq.1.a":"3–7 work days for most projects. A single landing page can launch in 3 days. Complex projects — we'll agree on a timeline up front.",
+    "faq.2.q":"What's included?","faq.2.a":"Design, development, mobile optimization, basic SEO, domain setup, hosting, and a free month of support after launch.",
+    "faq.3.q":"Is the site mobile-friendly?","faq.3.a":"Absolutely. Every site is Mobile-First. Most Israeli traffic is mobile.",
+    "faq.4.q":"What about SEO?","faq.4.a":"Every site ships with full technical SEO: speed, structured data, meta tags, sitemap. Advanced SEO is available separately.",
+    "faq.5.q":"What happens after launch?","faq.5.a":"You get a free month of support for fixes and small changes. After that — monthly maintenance plans or on-demand.",
+    "faq.6.q":"How do we start?","faq.6.a":"Send a WhatsApp or use the form. Book a 15-min intro call and we're off.",
+    "contact.title":"Let's talk","contact.sub":"Leave your details and we'll get back within 24 hours",
+    "form.name":"Full name","form.phone":"Phone","form.biz":"Business type","form.budget":"Budget","form.budget.1":"Up to ₪3K","form.budget.2":"₪3K–6K","form.budget.3":"₪6K+","form.msg":"Message","form.send":"Send message",
+    "info.wa":"Send WhatsApp","info.email.t":"Email","info.hours.t":"Hours","info.hours.d":"Sun–Thu, 09:00–19:00","info.response":"Reply within 24 hours",
+    "footer.tag":"We build sites that work","footer.nav":"Navigate","footer.services":"Services","footer.contact":"Contact","footer.faq":"FAQ","footer.copy":"© 2025 Pixelim — All rights reserved"
+  }
+};
+
+let lang='he';
+function applyLang(){
+  document.body.lang=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='he'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    if(I18N[lang][k]) el.textContent=I18N[lang][k];
+  });
+  document.getElementById('langToggle').textContent=lang==='he'?'EN':'HE';
+  startTyping();
+}
+document.getElementById('langToggle').addEventListener('click',()=>{lang=lang==='he'?'en':'he';applyLang()});
+
+/* Hamburger */
+const ham=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');navLinks.classList.remove('open')}));
+
+/* Typing */
+let typingTimer=null;
+function startTyping(){
+  if(typingTimer)clearTimeout(typingTimer);
+  const el=document.getElementById('typed');
+  const txt=I18N[lang]['hero.headline'];
+  el.textContent='';
+  let i=0;
+  const tick=()=>{
+    if(i<=txt.length){el.textContent=txt.slice(0,i);i++;typingTimer=setTimeout(tick,55);}
+  };
+  tick();
+}
+
+/* Counters */
+function animCount(el){
+  const tgt=parseInt(el.dataset.count,10);
+  const suf=el.dataset.suffix||'';
+  let cur=0;const dur=1500;const start=performance.now();
+  const step=t=>{
+    const p=Math.min(1,(t-start)/dur);
+    cur=Math.floor(tgt*(1-Math.pow(1-p,3)));
+    el.textContent=cur+suf;
+    if(p<1)requestAnimationFrame(step);else el.textContent=tgt+suf;
+  };
+  requestAnimationFrame(step);
+}
+
+/* Reveal IO */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('stat')){
+        const num=e.target.querySelector('.stat-num');
+        if(num&&!num.dataset.done){num.dataset.done='1';animCount(num);}
+      }
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.stat').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+
+/* Portfolio filters */
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const f=b.dataset.filter;
+    document.querySelectorAll('.proj-card').forEach(c=>{
+      c.style.display=(f==='all'||c.dataset.cat===f)?'':'none';
+    });
+  });
+});
+
+/* FAQ */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>q.parentElement.classList.toggle('open'));
+});
+
+/* Form */
+function submitForm(e){
+  e.preventDefault();
+  const f=e.target;
+  const msg=`שלום, אני ${f.name.value}. טלפון: ${f.phone.value}. עסק: ${f.biz.value}. תקציב: ${f.budget.value}. ${f.msg.value}`;
+  window.open(`https://wa.me/972500000000?text=${encodeURIComponent(msg)}`,'_blank');
+  return false;
+}
+
+/* Favicon via canvas */
+(function(){
+  const c=document.createElement('canvas');c.width=32;c.height=32;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#0A1628';ctx.fillRect(0,0,32,32);
+  const map=[[1,1,0,0],[1,1,1,0],[0,1,1,1],[0,1,1,0]];
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+    if(map[y][x]){ctx.fillStyle=(x+y)%2?'#00D2C8':'#1D6EE8';ctx.fillRect(x*8,y*8,7,7);}
+  }
+  document.getElementById('favicon').href=c.toDataURL('image/png');
+})();
+
+/* Nav shadow on scroll */
+window.addEventListener('scroll',()=>{
+  const n=document.querySelector('nav.top');
+  n.style.boxShadow=window.scrollY>20?'0 4px 30px rgba(0,0,0,.3)':'none';
+});
+
+applyLang();
+</script>
+</body>
+</html>
